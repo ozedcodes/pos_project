@@ -633,9 +633,50 @@
           padding: 1.2rem 0.5rem;
         }
       }
+      /* ===== Preloader Styles ===== */
+#preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #fff; /* background while loading */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* Loader animation (circle spinner) */
+.loader {
+  border: 6px solid #f3f3f3;
+  border-top: 6px solid #007bff;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+}
+
+/* Animation keyframes */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Hide preloader after page loads */
+body.loaded #preloader {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease;
+}
+
     </style>
   </head>
   <body>
+    <!-- Preloader -->
+  <div id="preloader">
+    <div class="loader"></div>
+  </div>
     <!-- Header -->
     <header class="header">
       <nav class="nav">
@@ -858,5 +899,13 @@
         &copy; 2023 SalesPro. All rights reserved.
       </div>
     </footer>
+    <script>
+      // Wait until the page has fully loaded
+window.addEventListener("load", function() {
+  // Add the 'loaded' class to body
+  document.body.classList.add("loaded");
+});
+
+    </script>
   </body>
 </html>
